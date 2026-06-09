@@ -101,11 +101,14 @@
   .chips { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin-bottom: 22px; align-items: center; padding-bottom: 2px; }
   .chips::-webkit-scrollbar { display: none; }
   .chips-wrap { position: relative; }
-  .chips-arrow { position: absolute; top: 0; height: 38px; width: 38px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line); color: var(--text); font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(0,0,0,.14); z-index: 5; opacity: 0; transition: opacity .15s; }
+  .chips-arrow { position: absolute; top: 0; height: 38px; width: 38px; border-radius: 50%; background: rgba(255,255,255,.7); border: 1px solid var(--line); color: var(--text); font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 12px rgba(0,0,0,.12); z-index: 5; opacity: 0; transition: opacity .15s, background .15s; backdrop-filter: blur(6px); }
   .chips-wrap:hover .chips-arrow { opacity: 1; }
+  .chips-arrow:hover { background: rgba(255,255,255,.95); }
+  body.dark .chips-arrow { background: rgba(30,30,36,.6); color: #fff; border-color: rgba(255,255,255,.12); }
+  body.dark .chips-arrow:hover { background: rgba(30,30,36,.85); }
   .chips-arrow.prev { left: -8px; }
   .chips-arrow.next { right: -8px; }
-  .chips-arrow.hide { display: none; }
+  .chips-arrow.hide { opacity: 0 !important; pointer-events: none; }
   .chip { flex-shrink: 0; padding: 9px 18px; border-radius: 20px; border: 1px solid var(--chip-border); font-size: 14px; font-weight: 600; color: var(--sub); cursor: pointer; background: transparent; }
   .chip.active { background: var(--text); color: var(--bg); border-color: var(--text); }
   .chip.pro.active { background: var(--red); color: #fff; border-color: var(--red); }
@@ -134,6 +137,7 @@
   .top10box .ttl { font-size: 24px; font-weight: 800; margin: 4px 0 18px; }
   .top10box .row { display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; }
   .top10box .row::-webkit-scrollbar { display: none; }
+  .top10box .harrow { top: 38%; } .top10box .harrow.next { right: 4px; } .top10box .harrow.prev { left: 4px; }
   .top10box .rc { min-width: 130px; }
   .top10box .rc .img { aspect-ratio: 3/4; border-radius: 10px; background: rgba(255,255,255,.15); display: flex; align-items: flex-end; }
   .top10box .rc .num { font-size: 38px; font-weight: 900; font-style: italic; padding: 0 0 6px 8px; }
@@ -150,6 +154,16 @@
   .sec-more { color: var(--sub); font-size: 20px; cursor: pointer; }
 
   .hwrap { position: relative; }
+  .dev-note { position: relative; background: #eef4ff; border: 1px solid #c5d8f5; border-radius: 10px; padding: 11px 34px 11px 14px; font-size: 12px; line-height: 1.6; color: #3a5a8a; margin-bottom: 18px; }
+  body.dark .dev-note { background: #16202e; border-color: #2a3f5a; color: #8ab0e0; }
+  .dev-note b { color: inherit; }
+  .dev-note-close { position: absolute; top: 8px; right: 11px; cursor: pointer; color: #7a9; opacity: .7; font-size: 12px; }
+  .dev-note-close:hover { opacity: 1; }
+  /* 개발용 화살표 라벨 */
+  .dev-tag { display: inline-block; background: #2563eb; color: #fff; border: none; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 8px; vertical-align: middle; margin-left: 10px; box-shadow: 0 2px 8px rgba(37,99,235,.3); }
+  body.dark .dev-tag { background: #3b82f6; color: #fff; border: none; }
+  .dev-tag.light { background: #fff; color: #c0392b; }
+  .dev-tag-line { font-size: 14px; font-weight: 800; margin-bottom: 10px; color: var(--text); }
   .hscroll { display: flex; gap: 16px; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; }
   .hscroll::-webkit-scrollbar { display: none; }
   .card { min-width: 200px; max-width: 200px; cursor: pointer; }
@@ -168,7 +182,12 @@
   .card .tags { display: flex; gap: 5px; margin-top: 8px; }
   .card .tag { font-size: 10px; color: var(--sub); background: var(--bg-soft); padding: 3px 8px; border-radius: 10px; }
   .card .creator { font-size: 11px; color: var(--tertiary); margin-top: 8px; background: var(--bg-soft); display: inline-block; padding: 3px 9px; border-radius: 10px; }
-  .harrow { position: absolute; top: 32%; width: 40px; height: 40px; border-radius: 50%; background: var(--bg); color: var(--text); border: 1px solid var(--line); font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,.18); z-index: 4; }
+  .harrow { position: absolute; top: 32%; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.7); color: var(--text); border: 1px solid var(--line); font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,.12); z-index: 4; opacity: 0; transition: opacity .18s, background .15s; backdrop-filter: blur(6px); }
+  .hwrap:hover .harrow { opacity: 1; }
+  .harrow:hover { background: rgba(255,255,255,.95); }
+  body.dark .harrow { background: rgba(30,30,36,.6); color: #fff; border-color: rgba(255,255,255,.12); }
+  body.dark .harrow:hover { background: rgba(30,30,36,.85); }
+  .harrow.hide { opacity: 0 !important; pointer-events: none; }
   .harrow.next { right: -14px; } .harrow.prev { left: -14px; }
 
   .grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
@@ -186,6 +205,11 @@
   /* 자연스러운 핸들: 평소 은은, hover 시 또렷 */
   .sb-handle { position: fixed; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 90; transition: right .25s ease, background .15s, transform .15s; padding: 0; box-shadow: 0 4px 14px rgba(0,0,0,.18); color: var(--sub); font-size: 15px; }
   .sb-handle:hover { background: var(--red); color: #fff; border-color: var(--red); transform: translateY(-50%) scale(1.1); box-shadow: 0 6px 18px rgba(240,65,58,.35); }
+  /* 맨 위로 버튼 */
+  .to-top { position: fixed; bottom: 28px; right: 28px; width: 48px; height: 48px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line); color: var(--text); font-size: 20px; cursor: pointer; display: none; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,.18); z-index: 95; transition: background .15s, transform .15s; }
+  .to-top.show { display: flex; }
+  .to-top:hover { background: var(--red); color: #fff; border-color: var(--red); transform: scale(1.08); }
+  .to-top .dev-tag { position: absolute; bottom: 56px; right: 0; white-space: nowrap; }
   .sb-handle::before { content: '›'; line-height: 1; font-weight: 700; }
   body:not(.sb-collapsed) .sb-handle::before { content: '›'; }
   body.sb-collapsed .sb-handle::before { content: '‹'; }
@@ -648,8 +672,9 @@
         <!-- 인사 영역(주석 처리): 실제로는 로그인 사용자 닉네임이 들어감 (예: "안녕하세요, OOO님")
         <div class="greet">안녕하세요,<br><span class="greet-name">오보아</span>님</div>
         -->
-        <div class="notice"><span>📢 공지사항 제목이 출력됩니다. 공지사항 제목이...</span><span>›</span></div>
-        <div class="invite"><div><div class="t1">친구초대 포인트 적립</div><div class="t2">오보아 AI 소개하고 포인트 받아가세요!</div></div><div class="emoji">🎁</div></div>
+        <div class="notice" onclick="alert('공지사항 페이지로 이동 (데모)')" style="cursor:pointer;"><span>📢 공지사항 제목이 출력됩니다. 공지사항 제목이... <span class="dev-tag">클릭 → 공지사항 페이지로 연결</span></span><span>›</span></div>
+        <div class="invite" onclick="alert('친구초대 페이지로 이동 (데모)')" style="cursor:pointer;"><div><div class="t1">친구초대 포인트 적립</div><div class="t2">오보아 AI 소개하고 포인트 받아가세요! <span class="dev-tag light">클릭 → 해당 배너(이벤트) 페이지로 연결</span></div></div><div class="emoji">🎁</div></div>
+        <div class="dev-tag-line">카테고리 칩 <span class="dev-tag">hover 시 ‹ › 화살표 · 라이트=흰 반투명, 다크=검정 반투명 · 처음이면 ‹숨김, 끝이면 ›숨김</span></div>
         <div class="chips-wrap">
         <button class="chips-arrow prev hide" onclick="scrollChips(-1)">‹</button>
         <div class="chips" id="mainChips">
@@ -673,6 +698,7 @@
         </div>
         <button class="chips-arrow next" onclick="scrollChips(1)">›</button>
         </div>
+        <div class="dev-note" id="devNoteMain">🛠 가로 줄은 <b>마우스 올리면 ‹ › 화살표</b>로 넘겨요 (스와이프 없는 데스크탑용) ·  화살표 색: <b>라이트=흰 반투명</b> / <b>다크=검정 반투명</b> (배경에 자연스럽게 묻는 반투명 동그라미) · 처음/끝이면 해당 화살표 숨김 · 적용 영역: 카테고리 칩 · 인기 스토리 · 좋아요한 봇 · 19+ TOP10 · 카테고리별 가로 줄</div>
         <div id="mainContent"></div>
       </div>
 
@@ -1068,6 +1094,8 @@
 
 <button class="sb-handle" id="sbHandle" onclick="toggleSidebar()" title="채팅 열기/닫기"></button>
 
+<button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="맨 위로">↑<span class="dev-tag">[개발] 맨 위로 버튼 · 스크롤 일정량 내려가면 나타남 · 클릭 시 최상단 이동</span></button>
+
 <div id="toast"></div>
 
 <!-- AI 이미지 생성 모달 -->
@@ -1158,12 +1186,15 @@
     opts = opts || {};
     var sort = opts.sort ? '<select class="sec-sort-dd" onchange="this.blur()"><option>최신순</option><option>인기순</option></select>' : '';
     var more = opts.more ? '<span class="sec-more" onclick="goPage(\'pageSearch\')">›</span>' : '';
-    var head = '<div class="section"><div class="sec-head"><div class="sec-title">' + title + '</div>'
-      + '<div class="sec-right">' + sort + more + '</div></div>';
     if (opts.grid) {
-      // 아래로 주르륵 내려가는 그리드
-      return head + '<div class="grid">' + rowCards(opts.gridCount || 8, pattern, opts) + '</div></div>';
+      // 아래로 주르륵 내려가는 그리드 (화살표 없음)
+      var headG = '<div class="section"><div class="sec-head"><div class="sec-title">' + title + '</div>'
+        + '<div class="sec-right">' + sort + more + '</div></div>';
+      return headG + '<div class="grid">' + rowCards(opts.gridCount || 8, pattern, opts) + '</div></div>';
     }
+    // 가로 스크롤 섹션 (화살표로 넘김)
+    var head = '<div class="section"><div class="sec-head"><div class="sec-title">' + title + ' <span class="dev-tag">hover 시 ‹ › 화살표 · 라이트=흰 반투명, 다크=검정 반투명 · 처음이면 ‹숨김, 끝이면 ›숨김</span></div>'
+      + '<div class="sec-right">' + sort + more + '</div></div>';
     return head
       + '<div class="hwrap"><div class="hscroll" id="' + id + '">' + rowCards(8, pattern, opts) + '</div>'
       + '<button class="harrow prev hide" onclick="scrollRow(\'' + id + '\',-1)">‹</button>'
@@ -1181,7 +1212,10 @@
     } else if (tab === '19+') {
       var t = ''; for (var j = 1; j <= 7; j++) t += '<div class="rc"><div class="img"><div class="num">' + j + '</div></div><div class="nm">소꿉친구 아리엥</div></div>';
       c.innerHTML = proBanner
-        + '<div class="top10box"><div class="lbl">마얌먀마얌▢먀미먀미무미</div><div class="ttl">주간 인기 19+ TOP 10 🔥</div><div class="row">' + t + '</div></div>'
+        + '<div class="top10box"><div class="lbl">마얌먀마얌▢먀미먀미무미</div><div class="ttl">주간 인기 19+ TOP 10 🔥 <span class="dev-tag light">hover 시 ‹ › 화살표 · 라이트=흰 반투명, 다크=검정 반투명 · 처음이면 ‹숨김, 끝이면 ›숨김</span></div>'
+          + '<div class="hwrap"><div class="row hscroll" id="top10row">' + t + '</div>'
+          + '<button class="harrow prev hide" onclick="scrollRow(\'top10row\',-1)">‹</button>'
+          + '<button class="harrow next" onclick="scrollRow(\'top10row\',1)">›</button></div></div>'
         + section('19금이랑 관련된 해시태그 <span class="hl2">#19금</span>', 'r19a', ['pro','pro','',''], { adult: true })
         + section('카테고리 인기 작품', 'r19b', ['','pro','',''], { adult: true, sort: true, grid: true, gridCount: 6 });
     } else if (tab === 'PRO') {
@@ -1320,7 +1354,7 @@
 
   function scrollRow(id, dir) {
     var el = document.getElementById(id);
-    var card = el.querySelector('.card');
+    var card = el.querySelector('.card') || el.querySelector('.rc');
     var step = card ? (card.offsetWidth + 16) * 3 : el.clientWidth; // 카드 3개씩
     el.scrollBy({ left: dir * step, behavior: 'smooth' });
     setTimeout(function () { updateArrows(el); }, 400);
@@ -1555,6 +1589,14 @@
     document.querySelectorAll('.my-tab').forEach(function (t) { t.classList.remove('active'); });
     el.classList.add('active');
   }
+  // 스크롤 내리면 맨 위로 버튼 표시
+  function updateToTop() {
+    var t = document.getElementById('toTop');
+    if (t) t.classList.toggle('show', window.scrollY > 200);
+  }
+  window.addEventListener('scroll', updateToTop);
+  updateToTop();
+
   document.addEventListener('click', function (e) {
     var pm = document.getElementById('profileMenu');
     var wrap = e.target.closest('.profile-wrap');
